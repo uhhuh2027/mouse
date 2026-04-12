@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { Clock, Settings, Send, ImagePlus, Search, RefreshCw, LogOut, ChevronLeft, ChevronRight, Trash2, Edit3, X, MessageCircle, Heart, Bell, Plus } from 'lucide-react';
 
 // ==========================================
@@ -1087,13 +1087,13 @@ const AdminView = () => {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<OwnerView />} />
         <Route path="/admin" element={<AdminView />} />
       </Routes>
       <BottomNav />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
