@@ -1086,13 +1086,6 @@ const AdminView = () => {
 };
 
 const AppContent = () => {
-  const navigate = useNavigate();
-  
-  // 當畫面「第一次完整加載（也就是重新整理）」時，強制回到首頁
-  useEffect(() => {
-    navigate('/', { replace: true });
-  }, [navigate]);
-
   return (
     <>
       <Routes>
