@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { Clock, Settings, Send, ImagePlus, Search, RefreshCw, LogOut, ChevronLeft, ChevronRight, Trash2, Edit3, X, MessageCircle, Heart, Bell, Plus } from 'lucide-react';
 
 // ==========================================
@@ -1085,15 +1085,30 @@ const AdminView = () => {
   );
 };
 
-function App() {
+const AppContent = () => {
+  const navigate = useNavigate();
+  
+  // 當畫面「第一次完整加載（也就是重新整理）」時，強制回到首頁
+  useEffect(() => {
+    navigate('/', { replace: true });
+  }, [navigate]);
+
   return (
-    <BrowserRouter basename="/mouse">
+    <>
       <Routes>
         <Route path="/" element={<OwnerView />} />
         <Route path="/admin" element={<AdminView />} />
       </Routes>
       <BottomNav />
-    </BrowserRouter>
+    </>
+  );
+};
+
+function App() {
+  return (
+    <HashRouter>
+      <AppContent />
+    </HashRouter>
   );
 }
 
